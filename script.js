@@ -10,10 +10,18 @@ function  createGrid (size){
     }
     console.log(container.children.length);
 }
+function randomColor(){
+    let r = Math.floor(Math.random()*256);
+    let g = Math.floor(Math.random()*256);
+    let b = Math.floor(Math.random()*256);
+    return `rgb(${r}, ${g}, ${b})`;
+}
 
 container.addEventListener("mouseover", (event) =>{
     if(event.target.classList.contains("square")){
-        event.target.style.backgroundColor = "black";
+        event.target.style.backgroundColor = randomColor();
+        let currentOpacity = Number(event.target.style.opacity);
+        event.target.style.opacity = Math.min(1, currentOpacity+0.1);
     }
 });
 
